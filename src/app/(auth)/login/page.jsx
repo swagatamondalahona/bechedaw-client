@@ -3,7 +3,7 @@
 import React, { useState, Suspense } from "react";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
-import { Eye, EyeOff, Loader2, LogIn, ShieldCheck } from "lucide-react";
+import { Eye, EyeOff, Loader2, LogIn } from "lucide-react";
 import { toast } from "sonner";
 import { authClient } from "@/lib/auth-client";
 import { useAuth } from "@/context/AuthContext";
@@ -78,12 +78,6 @@ function LoginFormContent() {
     } catch {
       toast.error("Google sign-in is not enabled on this server.");
     }
-  };
-
-  const fillDemo = (demoEmail, demoPass) => {
-    setEmail(demoEmail);
-    setPassword(demoPass);
-    setErrorMsg("");
   };
 
   return (
@@ -185,41 +179,28 @@ function LoginFormContent() {
                   className="w-full"
                   onClick={handleGoogleLogin}
                 >
+                  <svg className="h-4 w-4" viewBox="0 0 24 24" aria-hidden="true">
+                    <path
+                      fill="#4285F4"
+                      d="M23.745 12.27c0-.79-.07-1.54-.19-2.27h-11.3v4.51h6.47c-.29 1.48-1.14 2.73-2.4 3.58v3h3.86c2.26-2.09 3.56-5.17 3.56-8.82z"
+                    />
+                    <path
+                      fill="#34A853"
+                      d="M12.255 24c3.24 0 5.95-1.08 7.93-2.91l-3.86-3c-1.08.72-2.45 1.16-4.07 1.16-3.13 0-5.78-2.11-6.73-4.96h-3.98v3.09C3.515 21.3 7.565 24 12.255 24z"
+                    />
+                    <path
+                      fill="#FBBC05"
+                      d="M5.525 14.29c-.25-.72-.38-1.49-.38-2.29s.14-1.57.38-2.29V6.62h-3.98a11.86 11.86 0 000 10.76l3.98-3.09z"
+                    />
+                    <path
+                      fill="#EA4335"
+                      d="M12.255 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C18.205 1.19 15.495 0 12.255 0c-4.69 0-8.74 2.7-10.71 6.62l3.98 3.09c.95-2.85 3.6-4.96 6.73-4.96z"
+                    />
+                  </svg>
                   Continue with Google
                 </Button>
               </>
             )}
-
-            {/* Quick Role Demo Fillers */}
-            <div className="rounded-xl border border-slate-200 bg-slate-50/80 p-3.5">
-              <p className="flex items-center gap-1.5 text-xs font-semibold text-slate-700 mb-2">
-                <ShieldCheck className="h-3.5 w-3.5 text-[#0F766E]" />
-                Quick Fill Test Credentials
-              </p>
-              <div className="grid grid-cols-3 gap-1.5">
-                <button
-                  type="button"
-                  onClick={() => fillDemo("buyer@bechedaw.com", "Buyer123")}
-                  className="rounded-md border border-slate-200 bg-white px-2 py-1.5 text-xs font-medium text-slate-700 hover:border-[#0F766E] hover:text-[#0F766E] cursor-pointer"
-                >
-                  Buyer
-                </button>
-                <button
-                  type="button"
-                  onClick={() => fillDemo("seller@bechedaw.com", "Seller123")}
-                  className="rounded-md border border-slate-200 bg-white px-2 py-1.5 text-xs font-medium text-slate-700 hover:border-[#0F766E] hover:text-[#0F766E] cursor-pointer"
-                >
-                  Seller
-                </button>
-                <button
-                  type="button"
-                  onClick={() => fillDemo("admin@bechedaw.com", "Admin123")}
-                  className="rounded-md border border-slate-200 bg-white px-2 py-1.5 text-xs font-medium text-slate-700 hover:border-[#0F766E] hover:text-[#0F766E] cursor-pointer"
-                >
-                  Admin
-                </button>
-              </div>
-            </div>
 
             <p className="text-center text-sm text-slate-600">
               New to Bechedaw.com?{" "}
